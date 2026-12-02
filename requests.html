@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitudes Urgentes — VidaLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="VidaLink Inicio">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="#E53935"/>
+        </svg>
+        <span>Vida<strong>Link</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="requests.html" class="active">Solicitudes</a>
+        <a href="centers.html">Centros</a>
+        <a href="reserves.html">Reservas y campañas</a>
+        <a href="donor-profile.html" class="btn btn-primary btn-sm">Mi perfil donante</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="section-label">RED DE SOLICITUDES · LIMA METROPOLITANA</p>
+        <h1>Solicitudes de sangre activas</h1>
+        <p>Filtra por grupo sanguíneo, distrito o prioridad médica. Puedes confirmar tu intención de apoyar o publicar una nueva necesidad hospitalaria.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="search" aria-label="Filtros de solicitudes">
+          <div class="field">
+            <label for="filterBlood">Grupo sanguíneo</label>
+            <select id="filterBlood">
+              <option value="ALL">Todos los grupos</option>
+              <option value="O+">O+</option>
+              <option value="O-">O−</option>
+              <option value="A+">A+</option>
+              <option value="A-">A−</option>
+              <option value="B+">B+</option>
+              <option value="AB+">AB+</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterDistrict">Distrito</label>
+            <select id="filterDistrict">
+              <option value="ALL">Toda Lima Metropolitana</option>
+              <option value="Cercado de Lima">Cercado de Lima</option>
+              <option value="Jesús María">Jesús María</option>
+              <option value="San Borja">San Borja</option>
+              <option value="Santiago de Surco">Santiago de Surco</option>
+              <option value="Surquillo">Surquillo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterUrgency">Prioridad</label>
+            <select id="filterUrgency">
+              <option value="ALL">Todas las prioridades</option>
+              <option value="Código Rojo">Código Rojo</option>
+              <option value="Prioridad Alta">Prioridad Alta</option>
+              <option value="Programada">Programada</option>
+            </select>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" id="tabActive">Activas (<span id="countActive">0</span>)</button>
+            <button type="button" class="tab-btn" id="tabClosed">Atendidas (<span id="countClosed">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="requestsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="new-request">
+      <div class="container">
+        <p class="section-label">REGISTRAR NECESIDAD HOSPITALARIA</p>
+        <h2>Publicar nueva solicitud de sangre</h2>
+        <p class="section-sub">Ingresa el centro autorizado, grupo requerido y prioridad. No se publican datos clínicos privados del paciente.</p>
+
+        <form id="newRequestForm" class="card">
+          <div class="form-grid">
+            <div class="field">
+              <label for="reqHospital">Hospital o banco de sangre</label>
+              <select id="reqHospital" required>
+                <option value="">Selecciona un centro</option>
+                <option value="Hospital Nacional Dos de Mayo|Cercado de Lima">Hospital Nacional Dos de Mayo (Cercado de Lima)</option>
+                <option value="Hospital Edgardo Rebagliati Martins|Jesús María">Hospital Edgardo Rebagliati Martins (Jesús María)</option>
+                <option value="Instituto Nacional de Salud del Niño|San Borja">INSN San Borja (San Borja)</option>
+                <option value="Clínica San Pablo Surco|Santiago de Surco">Clínica San Pablo (Santiago de Surco)</option>
+                <option value="Instituto Nacional de Enfermedades Neoplásicas|Surquillo">INEN (Surquillo)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reqBlood">Tipo sanguíneo requerido</label>
+              <select id="reqBlood" required>
+                <option value="O+">O+ (Rh Positivo)</option>
+                <option value="O-">O− (Rh Negativo)</option>
+                <option value="A+">A+</option>
+                <option value="A-">A−</option>
+                <option value="B+">B+</option>
+                <option value="AB+">AB+</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reqUrgency">Nivel de urgencia</label>
+              <select id="reqUrgency" required>
+                <option value="Código Rojo">Código Rojo (Atención inmediata)</option>
+                <option value="Prioridad Alta">Prioridad Alta (Menos de 24 h)</option>
+                <option value="Programada">Programada</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reqUnits">Unidades requeridas</label>
+              <input type="number" id="reqUnits" min="1" max="10" value="3" required>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 20px;">
+            <label for="reqContext">Contexto de coordinación (área o tipo de componente)</label>
+            <input type="text" id="reqContext" placeholder="Ej. Banco de sangre · Pabellón Quirúrgico · Glóbulos rojos" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Publicar solicitud en la red</button>
+          <p class="form-status" id="requestFeedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div>
+        <a href="index.html" class="logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="#E53935"/>
+          </svg>
+          <span>Vida<strong>Link</strong></span>
+        </a>
+        <p class="footer-desc">Coordinación voluntaria de donación de sangre en Lima Metropolitana.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://cdn.www.gob.pe/uploads/document/file/272364/Ley%20N%C2%BA%2029733.pdf" target="_blank" rel="noopener">Privacidad y datos (Ley N° 29733)</a>
+        <a href="centers.html">Centros autorizados</a>
+        <a href="reserves.html">Reservas y campañas</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 VidaLink · La plataforma no sustituye la atención médica ni los servicios de emergencia.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>
