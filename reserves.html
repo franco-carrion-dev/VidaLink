@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas y Campañas — VidaLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="VidaLink Inicio">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="#E53935"/>
+        </svg>
+        <span>Vida<strong>Link</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="requests.html">Solicitudes</a>
+        <a href="centers.html">Centros</a>
+        <a href="reserves.html" class="active">Reservas y campañas</a>
+        <a href="donor-profile.html" class="btn btn-primary btn-sm">Mi perfil donante</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="section-label">ESTADO DE RESERVAS Y JORNADAS VOLUNTARIAS</p>
+        <h1>Reservas de sangre en Lima y campañas</h1>
+        <p>Consulta el nivel agregado de disponibilidad por grupo sanguíneo y participa en jornadas comunitarias autorizadas.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">INVENTARIO AGREGADO POR TIPO SANGUÍNEO</p>
+        <h2>Estado actual de reservas</h2>
+        <p class="section-sub">Información orientativa para promover la donación voluntaria en los grupos con mayor déficit.</p>
+
+        <div class="grid-4">
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">O−</span>
+              <span class="badge badge-red">Crítico</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 18%;"></div></div>
+            <p class="muted-text">18% de capacidad · Donante universal</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">O+</span>
+              <span class="badge badge-red">Crítico</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 26%;"></div></div>
+            <p class="muted-text">26% de capacidad · Mayor demanda</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">A−</span>
+              <span class="badge badge-blue">Bajo</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill is-blue" style="width: 35%;"></div></div>
+            <p class="muted-text">35% de capacidad · Reposición sugerida</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">A+</span>
+              <span class="badge badge-green">Estable</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill is-green" style="width: 58%;"></div></div>
+            <p class="muted-text">58% de capacidad · Stock moderado</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">B−</span>
+              <span class="badge badge-blue">Bajo</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill is-blue" style="width: 30%;"></div></div>
+            <p class="muted-text">30% de capacidad · Reposición sugerida</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">B+</span>
+              <span class="badge badge-green">Estable</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill is-green" style="width: 65%;"></div></div>
+            <p class="muted-text">65% de capacidad · Stock estable</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">AB−</span>
+              <span class="badge badge-red">Crítico</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 22%;"></div></div>
+            <p class="muted-text">22% de capacidad · Stock reducido</p>
+          </article>
+
+          <article class="reserve-card">
+            <div class="reserve-head">
+              <span class="reserve-type">AB+</span>
+              <span class="badge badge-green">Estable</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill is-green" style="width: 72%;"></div></div>
+            <p class="muted-text">72% de capacidad · Receptor universal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <p class="section-label">JORNADAS COMUNITARIAS</p>
+        <h2>Campañas de donación cercanas</h2>
+        <p class="section-sub">Registra tu intención de asistir a una campaña pública validada en Lima Metropolitana.</p>
+
+        <div class="grid-3" id="campaignsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">EDUCACIÓN AL DONANTE</p>
+        <h2>Recomendaciones antes de donar</h2>
+        <p class="section-sub">Una donación de sangre total puede beneficiar hasta a tres pacientes mediante glóbulos rojos, plasma y plaquetas.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-index">01</span>
+            <h3>Descanso e hidratación</h3>
+            <p>Duerme al menos 6 horas la noche previa y bebe 500 ml de agua 30 minutos antes de acudir.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">02</span>
+            <h3>Alimentación ligera</h3>
+            <p>Consume un desayuno sin grasas ni lácteos (frutas, infusiones, tostadas). No acudas en ayuno prolongado.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">03</span>
+            <h3>Documento e intervalo</h3>
+            <p>Presenta tu DNI o carné de extranjería vigente. Respeta el intervalo de 3 meses en varones y 4 meses en mujeres.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div>
+        <a href="index.html" class="logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="#E53935"/>
+          </svg>
+          <span>Vida<strong>Link</strong></span>
+        </a>
+        <p class="footer-desc">Coordinación voluntaria de donación de sangre en Lima Metropolitana.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://cdn.www.gob.pe/uploads/document/file/272364/Ley%20N%C2%BA%2029733.pdf" target="_blank" rel="noopener">Privacidad y datos (Ley N° 29733)</a>
+        <a href="requests.html">Solicitudes activas</a>
+        <a href="centers.html">Centros autorizados</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 VidaLink · La plataforma no sustituye la atención médica ni los servicios de emergencia.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/reserves.js"></script>
+</body>
+</html>
