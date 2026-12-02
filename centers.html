@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centros de Donación — VidaLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="VidaLink Inicio">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="#E53935"/>
+        </svg>
+        <span>Vida<strong>Link</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="requests.html">Solicitudes</a>
+        <a href="centers.html" class="active">Centros</a>
+        <a href="reserves.html">Reservas y campañas</a>
+        <a href="donor-profile.html" class="btn btn-primary btn-sm">Mi perfil donante</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="section-label">GEOLOCALIZACIÓN · BANCOS DE SANGRE AUTORIZADOS</p>
+        <h1>Centros de donación en Lima</h1>
+        <p>Busca puntos de colecta por distrito, revisa horarios de atención y consulta la ruta de llegada sin necesidad de activar GPS.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" style="grid-template-columns: 1fr 1fr auto;">
+          <div class="field">
+            <label for="centerDistrict">Distrito</label>
+            <select id="centerDistrict">
+              <option value="ALL">Todos los distritos</option>
+              <option value="Cercado de Lima">Cercado de Lima</option>
+              <option value="Jesús María">Jesús María</option>
+              <option value="San Miguel">San Miguel</option>
+              <option value="San Borja">San Borja</option>
+              <option value="Surquillo">Surquillo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="centerSearch">Buscar hospital o banco</label>
+            <input type="text" id="centerSearch" placeholder="Ej. Dos de Mayo, Rebagliati, INEN">
+          </div>
+
+          <label class="toggle-row" style="margin: 0;">
+            <input type="checkbox" id="openNowOnly">
+            <span>Solo atención 24 h / hoy</span>
+          </label>
+        </div>
+
+        <div class="centers-layout">
+          <div class="centers-stack" id="centersList" aria-live="polite"></div>
+
+          <aside class="route-panel" id="routePanel" aria-label="Detalle del centro y ruta">
+            <span class="badge badge-blue" id="detailTag">Habilitado · MINSA</span>
+            <h2 id="detailName" style="margin: 10px 0 6px; font-size: 1.4rem;">Hospital Nacional Dos de Mayo</h2>
+            <p class="muted-text" id="detailAddress">Av. Miguel Grau 1300, Cercado de Lima</p>
+
+            <div class="route-schematic" aria-label="Esquema ilustrativo de ruta">
+              <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                <line x1="0" y1="60" x2="400" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+                <line x1="0" y1="120" x2="400" y2="120" stroke="#E2E8F0" stroke-width="1"/>
+                <line x1="130" y1="0" x2="130" y2="180" stroke="#E2E8F0" stroke-width="1"/>
+                <line x1="270" y1="0" x2="270" y2="180" stroke="#E2E8F0" stroke-width="1"/>
+                <path id="routePath" d="M 48 140 Q 170 125 225 80 T 340 42" fill="none" stroke="#0D47A1" stroke-width="4" stroke-dasharray="7 5"/>
+              </svg>
+              <span class="route-pin route-pin-origin">Tu zona (Surco)</span>
+              <span class="route-pin route-pin-dest" id="routePinDest">Dos de Mayo</span>
+            </div>
+
+            <div class="route-meta">
+              <span id="detailHours"><strong>Horario:</strong> Lun a Dom · 07:00 - 18:00</span>
+              <span id="detailDemand"><strong>Mayor demanda hoy:</strong> O+ y O−</span>
+              <span id="detailRoute"><strong>Ruta estimada:</strong> 3.5 km · 18 min en auto vía Av. Grau</span>
+            </div>
+
+            <div class="card-actions-row">
+              <button type="button" class="btn btn-primary" id="startRouteBtn">Cómo llegar</button>
+              <a href="requests.html" class="btn btn-outline">Ver solicitudes activas</a>
+            </div>
+            <p class="form-status" id="routeStatus" role="status"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div>
+        <a href="index.html" class="logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.1 12 2.5 12 2.5Z" fill="#E53935"/>
+          </svg>
+          <span>Vida<strong>Link</strong></span>
+        </a>
+        <p class="footer-desc">Coordinación voluntaria de donación de sangre en Lima Metropolitana.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://cdn.www.gob.pe/uploads/document/file/272364/Ley%20N%C2%BA%2029733.pdf" target="_blank" rel="noopener">Privacidad y datos (Ley N° 29733)</a>
+        <a href="requests.html">Solicitudes activas</a>
+        <a href="reserves.html">Reservas y campañas</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 VidaLink · La plataforma no sustituye la atención médica ni los servicios de emergencia.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/centers.js"></script>
+</body>
+</html>
